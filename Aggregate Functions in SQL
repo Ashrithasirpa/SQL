@@ -1,14 +1,8 @@
 CREATE DATABASE sales_analysis;
 use sales_analysis;
 
-create table sales (
-id int primary key auto_increment,
-product_name varchar (20),
-category varchar (20),
-quantity int,
-unit_price decimal,
-sale_date date,
-salesperson varchar(30));
+create table sales (id int primary key auto_increment,product_name varchar (20),category varchar (20),
+                quantity int,unit_price decimal,sale_date date,salesperson varchar(30));
 
 
 -- Populate the table
@@ -107,7 +101,7 @@ SELECT salesperson, SUM(quantity * unit_price) AS total_revenue FROM sales GROUP
 -- Optional extension (bonus)
 
 CREATE VIEW category_sales_summary AS
-SELECT category, SUM(quantity * unit_price) AS total_revenue, COUNT(*) AS transaction_count
-           FROM sales GROUP BY category;
+SELECT category, SUM(quantity * unit_price) AS total_revenue, COUNT(*) AS transaction_count FROM sales GROUP BY category;
 SELECT * FROM category_sales_summary;
+
            
