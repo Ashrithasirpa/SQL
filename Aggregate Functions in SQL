@@ -1,0 +1,100 @@
+use d30;
+
+create table sales (
+id int primary key auto_increment,
+product_name varchar (20),
+category varchar (20),
+quantity int,
+unit_price decimal,
+sale_date date,
+salesperson varchar(30));
+
+
+Insert into sales
+(product_name, category, quantity, unit_price, sale_date, salesperson)
+VALUES
+('Laptop', 'Electronics', 2, 55000.00, '2026-01-05', 'Rahul'),
+('Mouse', 'Electronics', 10, 500.00, '2026-01-06', 'Priya'),
+('Keyboard', 'Electronics', 5, 1200.00, '2026-01-07', 'Arjun'),
+('Mobile', 'Electronics', 3, 18000.00, '2026-01-08', 'Sneha'),
+('Headphones', 'Electronics', 4, 2500.00, '2026-01-09', 'Rahul'),
+('Face Wash', 'Beauty', 8, 350.00, '2026-01-10', 'Priya'),
+('Serum', 'Beauty', 6, 550.00, '2026-01-11', 'Sneha'),
+('Shampoo', 'Beauty', 12, 450.00, '2026-01-12', 'Arjun'),
+('Body Lotion', 'Beauty', 7, 600.00, '2026-01-13', 'Rahul'),
+('Sunscreen', 'Beauty', 9, 400.00, '2026-01-14', 'Priya'),
+('T-Shirt', 'Clothing', 15, 500.00, '2026-01-15', 'Arjun'),
+('Jeans', 'Clothing', 6, 1500.00, '2026-01-16', 'Sneha'),
+('Kurti', 'Clothing', 10, 900.00, '2026-01-17', 'Rahul'),
+('Jacket', 'Clothing', 4, 2200.00, '2026-01-18', 'Priya'),
+('Shoes', 'Footwear', 5, 2500.00, '2026-01-19', 'Arjun'),
+('Sandals', 'Footwear', 8, 800.00, '2026-01-20', 'Sneha'),
+('Sports Shoes', 'Footwear', 3, 3500.00, '2026-01-21', 'Rahul'),
+('Slippers', 'Footwear', 12, 300.00, '2026-01-22', 'Priya'),
+('Watch', 'Accessories', 4, 1800.00, '2026-01-23', 'Arjun'),
+('Handbag', 'Accessories', 6, 2000.00, '2026-01-24', 'Sneha'),
+('Laptop', 'Electronics', 3, 52000.00, '2026-02-01', 'Priya'),
+('Mobile', 'Electronics', 5, 16000.00, '2026-02-02', 'Rahul'),
+('Mouse', 'Electronics', 12, 450.00, '2026-02-03', 'Sneha'),
+('Tablet', 'Electronics', 2, 22000.00, '2026-02-04', 'Arjun'),
+('Charger', 'Electronics', 10, 700.00, '2026-02-05', 'Priya'),
+('Face Wash', 'Beauty', 10, 300.00, '2026-02-06', 'Rahul'),
+('Moisturizer', 'Beauty', 7, 650.00, '2026-02-07', 'Arjun'),
+('Conditioner', 'Beauty', 9, 500.00, '2026-02-08', 'Sneha'),
+('Lipstick', 'Beauty', 14, 250.00, '2026-02-09', 'Priya'),
+('Perfume', 'Beauty', 5, 1200.00, '2026-02-10', 'Rahul'),
+('Shirt', 'Clothing', 8, 1100.00, '2026-02-11', 'Sneha'),
+('Jeans', 'Clothing', 5, 1700.00, '2026-02-12', 'Arjun'),
+('Saree', 'Clothing', 3, 2800.00, '2026-02-13', 'Priya'),
+('T-Shirt', 'Clothing', 20, 450.00, '2026-02-14', 'Rahul'),
+('Shoes', 'Footwear', 7, 2100.00, '2026-02-15', 'Sneha'),
+('Sandals', 'Footwear', 10, 750.00, '2026-02-16', 'Arjun'),
+('Sports Shoes', 'Footwear', 4, 3200.00, '2026-02-17', 'Priya'),
+('Watch', 'Accessories', 6, 2500.00, '2026-02-18', 'Rahul'),
+('Sunglasses', 'Accessories', 9, 900.00, '2026-02-19', 'Sneha'),
+('Handbag', 'Accessories', 5, 1800.00, '2026-02-20', 'Arjun'),
+('Keyboard', 'Electronics', 7, 1300.00, '2026-03-01', 'Rahul'),
+('Headphones', 'Electronics', 6, 2800.00, '2026-03-02', 'Priya'),
+('Sunscreen', 'Beauty', 11, 450.00, '2026-03-03', 'Arjun'),
+('Serum', 'Beauty', 8, 600.00, '2026-03-04', 'Sneha'),
+('Kurti', 'Clothing', 12, 950.00, '2026-03-05', 'Priya'),
+('Jacket', 'Clothing', 4, 2500.00, '2026-03-06', 'Rahul'),
+('Slippers', 'Footwear', 15, 350.00, '2026-03-07', 'Arjun'),
+('Perfume', 'Beauty', 6, 1500.00, '2026-03-08', 'Sneha'),
+('Charger', 'Electronics', 8, 650.00, '2026-03-09', 'Priya'),
+('Sunglasses', 'Accessories', 10, 1100.00, '2026-03-10', 'Rahul');
+
+select* from sales;
+
+select  SUM(quantity *unit_price) AS total_revenue FROM sales ;
+
+select avg (unit_price) from sales;
+
+select min(quantity) as maximum_quantity from sales;
+
+select max(quantity) as maximum_quantity from sales;
+
+select category,sum(unit_price) from sales group by category;
+
+select salesperson, avg (unit_price) from sales group by salesperson;
+
+SELECT product_name, SUM(quantity) AS total_units_sold, SUM(quantity * unit_price) AS total_revenue FROM sales
+GROUP BY product_name ORDER BY total_revenue DESC;
+
+
+SELECT category,SUM(quantity * unit_price) AS total_revenue FROM sales GROUP BY category
+                 HAVING SUM(quantity * unit_price) > (SELECT AVG(quantity * unit_price) FROM sales);
+                 
+
+SELECT COUNT(*) AS total_transactions FROM sales WHERE MONTH(sale_date) = (SELECT MONTH(MAX(sale_date))FROM sales)
+                      AND YEAR(sale_date) = (SELECT YEAR(MAX(sale_date))FROM sales);
+                      
+
+SELECT salesperson, SUM(quantity * unit_price) AS total_revenue FROM sales GROUP BY salesperson
+              ORDER BY total_revenue DESC LIMIT 3;
+              
+
+CREATE VIEW category_sales_summary AS
+SELECT category, SUM(quantity * unit_price) AS total_revenue, COUNT(*) AS transaction_count
+           FROM sales GROUP BY category;
+           
