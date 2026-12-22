@@ -1,5 +1,5 @@
 # Constraints-in-SQL
-mplement a set of SQL tables that each showcase a different type of constraint covered in class, and write queries that demonstrate how those constraints enforce data integrity.
+Implement a set of SQL tables that each showcase a different type of constraint covered in class, and write queries that demonstrate how those constraints enforce data integrity.
 
 use d30;
 
