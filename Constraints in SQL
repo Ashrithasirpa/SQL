@@ -1,0 +1,42 @@
+# Constraints-in-SQL
+mplement a set of SQL tables that each showcase a different type of constraint covered in class, and write queries that demonstrate how those constraints enforce data integrity.
+
+use d30;
+
+create table users ( user_id tinyint primary key, email varchar(20) unique );
+insert into users values ( 010, "stuart@gmail.com");
+insert into users values ( 013, "snowbell@gmail.com");
+insert into users values (012, "georgelittle@gmail.com");
+-- we cannot insert due to the data limit has excedded;
+
+select * from users;
+
+create table product (product_id int primary key, price int, check (price >10) , created_at timestamp default current_timestamp);
+insert into product values ( 1010, 750, "2026-12-20 09:36:46");
+insert into product values (1011, 500, default);
+insert into product values ( 1012, 5, "2026-12-20 09:36:46");
+
+-- here the check constrain has been violated  
+
+select * from product;
+
+create table orders (order_id int primary key , Users_user_id tinyint, foreign key(Users_user_id) references users(user_id),
+                       order_total  tinyint not null);
+insert into orders values ( 1121,010, 5);
+insert into orders values (1122,012, null);
+
+-- here the user_id which we have given in the foreign key coloumn does not exist in the primary key and order_total cannot be null
+
+select * from orders;
+
+
+create table OrderItems ( order_item_id int primary key , Orders_order_id int, foreign key (Orders_order_id) references orders(order_id),
+                           Products_product_id int, foreign key (Products_product_id) references product( product_id ),
+                           quantity tinyint, check(quantity>1));
+                           
+insert into OrderItems values( 52255, 1121, 1010, 3);
+insert into OrderItems values( 52555, 1222,1011,1);
+
+select * from  OrderItems;
+
+-- here the order_id is not there in the primary key so we cannot give them as input in foreign key and quantity is =1 not>1 so the code will not run 
