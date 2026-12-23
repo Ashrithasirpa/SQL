@@ -74,8 +74,3 @@ GROUP BY YEAR(sale_date), MONTH(sale_date) ORDER BY sale_year, sale_month;
 SELECT product_name, SUM(sale_amount) AS total_revenue FROM sales GROUP BY product_name HAVING SUM(sale_amount) > 1000;
 
 SELECT product_name, AVG(sale_amount) AS average_sale_amount FROM sales GROUP BY product_name HAVING AVG(sale_amount) > 1000;
-    
-SELECT  SUM(sale_amount) AS last_quarter_revenue FROM sales WHERE MONTH(sale_date) BETWEEN 10 AND 12;
-
-SELECT YEAR(sale_date) AS sale_year, SUM(sale_amount) AS last_quarter_revenue FROM sales
-     WHERE sale_date >= '2026-10-01'AND sale_date < '2027-01-01'GROUP BY YEAR(sale_date);
